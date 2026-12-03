@@ -15,6 +15,7 @@ type TestCase = {
   educational_why_note: string;
 };
 
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
 const testTypes = ['Positive Testing', 'Negative Testing', 'Boundary Value Analysis', 'Equivalence Partitioning', 'Edge Case Testing', 'Validation Testing'];
 
 export default function App() {
@@ -47,7 +48,7 @@ export default function App() {
     }
     setBusy(true);
     try {
-      const response = await fetch('/api/generate', {
+      const response = await fetch(`${API_BASE_URL}/api/generate`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
