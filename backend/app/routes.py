@@ -1,11 +1,19 @@
 from fastapi import APIRouter, HTTPException
 
-from backend.app.gemini_service import (
-    GeminiGenerationError,
-    GeminiNotConfiguredError,
-    generate_test_cases,
-)
-from backend.app.schemas import GenerateRequest, GenerateResponse
+try:
+    from backend.app.gemini_service import (
+        GeminiGenerationError,
+        GeminiNotConfiguredError,
+        generate_test_cases,
+    )
+    from backend.app.schemas import GenerateRequest, GenerateResponse
+except ModuleNotFoundError:
+    from app.gemini_service import (
+        GeminiGenerationError,
+        GeminiNotConfiguredError,
+        generate_test_cases,
+    )
+    from app.schemas import GenerateRequest, GenerateResponse
 
 router = APIRouter()
 MIN_CHARS, MAX_CHARS = 30, 15000
