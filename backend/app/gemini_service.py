@@ -3,7 +3,10 @@ import os
 from google import genai
 from pydantic import ValidationError
 
-from backend.app.schemas import GenerateRequest, GeneratedTestCases
+try:
+    from backend.app.schemas import GenerateRequest, GeneratedTestCases
+except ModuleNotFoundError:
+    from app.schemas import GenerateRequest, GeneratedTestCases
 
 DEFAULT_MODEL = "gemini-3.8-flash"
 
