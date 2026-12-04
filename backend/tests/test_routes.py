@@ -143,6 +143,22 @@ def test_generate_returns_twelve_field_cases_and_sequential_ids(monkeypatch):
     assert "human" in data["notice"].lower()
 
 
+def test_generate_rejects_unselected_test_types(monkeypatch):
+    unexpected_case_data = sample_case().model_dump()
+    unexpected_case_data["test_type"] = "Edge Case Testing"
+    unexpected_case = TestCase(**unexpected_case_data)
+    monkeypatch.setattr(
+        routes,
+        "generate_test_cases",
+        lambda payload: (GeneratedTestCases(test_cases=[unexpected_case]), "gemini-3.5-flash"),
+    )
+    response = client.post("/api/generate", json=valid_payload())
+    assert response.status_code == 502
+    assert response.json()["detail"] == (
+        "Gemini returned test cases outside the selected test types. Please try generating again."
+    )
+
+
 def test_risks_detects_vague_wording():
     payload = valid_payload()
     payload["requirement_text"] = (
