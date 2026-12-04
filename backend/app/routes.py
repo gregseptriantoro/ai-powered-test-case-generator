@@ -59,6 +59,14 @@ def generate(payload: GenerateRequest):
     except GeminiGenerationError:
         raise HTTPException(status_code=502, detail="AI generation failed. Check backend configuration and Gemini model availability, then try again.")
 
+    selected_types = set(payload.test_types)
+    unexpected_types = sorted({case.test_type for case in generated.test_cases if case.test_type not in selected_types})
+    if unexpected_types:
+        raise HTTPException(
+            status_code=502,
+            detail="Gemini returned test cases outside the selected test types. Please try generating again.",
+        )
+
     for index, case in enumerate(generated.test_cases, start=1):
         case.test_case_id = f"TC-{index:03d}"
 
