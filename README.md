@@ -6,7 +6,7 @@ React + TypeScript + Vite frontend; Python + FastAPI + Pydantic backend; Google 
 - Uses Google's official `google-genai` Python SDK.
 - Gemini structured JSON is validated with the Pydantic test-case schema.
 - The API key is read only by the backend from `GEMINI_API_KEY`.
-- Default model: `gemini-3.8-flash`; override with `GEMINI_MODEL`.
+- Configured model: `gemini-3.5-flash`; override with `GEMINI_MODEL`.
 - Each test case contains the 12 fields in the SRS.
 - All generated cases are drafts and require human review.
 - Requirement content is sent to Google Gemini for processing. Do not submit secrets, credentials, personal data, or confidential client information.
@@ -20,7 +20,7 @@ python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r backend/requirements.txt
 $env:GEMINI_API_KEY="YOUR_KEY_HERE"
-$env:GEMINI_MODEL="gemini-3.8-flash"
+$env:GEMINI_MODEL="gemini-3.5-flash"
 uvicorn backend.main:app --reload --port 8000
 ```
 
@@ -56,7 +56,7 @@ Add these backend Environment Variables for Production and Preview as appropriat
 | Name | Value |
 | --- | --- |
 | `GEMINI_API_KEY` | Your Google AI Studio API key |
-| `GEMINI_MODEL` | `gemini-3.8-flash` |
+| `GEMINI_MODEL` | `gemini-3.5-flash` |
 | `FRONTEND_ORIGIN` | Exact deployed frontend origin, e.g. `https://your-frontend.vercel.app` |
 
 Do not add the Gemini key to frontend settings, source code, or any `VITE_*` variable.
